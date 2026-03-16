@@ -41,7 +41,7 @@ function EthersInit() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [rpcUrl]);
 
   return (
     <div className="EthersInit">
