@@ -1,70 +1,73 @@
-# Getting Started with Create React App
+# Crab Funding DApp (Learning Demo)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+一个学习性质的 Web3 前端项目：  
+以“众筹养大闸蟹，成功后回馈捐献者”为场景，演示 React + ethers.js 与智能合约交互流程。
 
-## Available Scripts
+## 项目亮点
 
-In the project directory, you can run:
+- 首页完整项目介绍（目标、权益、流程、里程碑、FAQ）
+- 首次进入高科技落地页（Intro Gate）
+- 全站动效系统（转场、点击反馈、卡片悬浮、背景动态）
+- 钱包连接（MetaMask）
+- Sepolia 合约读写：
+  - `raise()`：捐款
+  - `checkDonation(address)`：查询捐款
+  - `refund(address)`：退款
+  - `withdraw(address)`：提取
 
-### `npm start`
+## 合约信息
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Network: `Sepolia (11155111)`
+- Contract: `0xE039E4EEE4b28d7DB61993F04b3096f2CcB06D58`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 路由
 
-### `npm test`
+- `/`：项目首页
+- `/wallet`：众筹操作台
+- `/ethers`：RPC 连通测试页
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 本地运行
 
-### `npm run build`
+1. 安装依赖
+```bash
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. 启动开发环境
+```bash
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. 生产构建
+```bash
+npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 环境变量（可选）
 
-### `npm run eject`
+可在 `.env` 中配置：
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+REACT_APP_SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+不配置时，项目会使用默认 Sepolia 公共 RPC。
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 低成本部署（Vercel）
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+本项目已包含 `vercel.json`（用于前端路由重写），可直接部署到 Vercel 免费计划。
 
-## Learn More
+简要流程：
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+1. 推送代码到 GitHub
+2. Vercel 导入仓库
+3. 构建配置：
+   - Build Command: `npm run build`
+   - Output Directory: `build`
+4. 点击 Deploy，得到 `*.vercel.app` 链接
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 注意事项
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- 这是学习 Demo，不是商业项目，不构成真实履约承诺。
+- 请勿在前端硬编码主网私钥。
+- 建议仅使用测试网账户进行演示。
